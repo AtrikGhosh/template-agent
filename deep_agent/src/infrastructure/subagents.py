@@ -37,6 +37,7 @@ from deep_agent.src.infrastructure.middleware import (
     _mcp_tool_names_from_tools,
     build_audit_middleware,
     build_current_datetime_middleware,
+    build_mcp_server_stamp_middleware,
     build_opa_middleware,
     build_restricted_filesystem_middleware,
     build_tool_access_middleware,
@@ -345,7 +346,7 @@ def _subagent_middleware(
     """Build the subagent's auth, policy, and model middleware."""
     from deep_agent.aegra.mcp_tool_auth import build_mcp_auth_resume_middleware
 
-    middleware: list[Any] = []
+    middleware: list[Any] = [build_mcp_server_stamp_middleware()]
     agent_cfg = agent_cfg or {}
     auth_resume = build_mcp_auth_resume_middleware(
         agent_cfg.get("mcps", []), agent_cfg.get("tools")
